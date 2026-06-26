@@ -46,7 +46,7 @@ def get_dm_connection():
             user=f"{os.getenv('PGUSER')}",
             password=f"{os.getenv('PGPASSWORD')}",
             host=f"{os.getenv('PGHOST')}",
-            port=f"{os.getenv('PGPORT')}"
+            port=os.getenv('PGPORT')
         )
         print("✓ Conexion a PostgreSQL exitosa")
         return conn
