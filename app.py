@@ -407,12 +407,14 @@ def update_dashboard(depto, dominio, sector, ocupacion):
     fig_inf.update_traces(textposition='outside')
 
     # 2. Ingreso promedio por Sector
-    ing_sec = dff.groupby('sector_agrupado').apply(
-        lambda g: pd.Series({
-            'ingreso_prom': (g['ingreso_principal_mes'].fillna(0) * g['factor_expansion']).sum()
-                           / g['factor_expansion'].sum()
-                           if g['factor_expansion'].sum() > 0 else 0
-        })).reset_index().sort_values('ingreso_prom', ascending=True)
+    ing_sec = dff_ing.groupby('sector_agrupado').apply(
+    lambda g: pd.Series({
+        'ingreso_prom': (
+            g['ingreso_ajustado'].fillna(0) * g['factor_expansion']
+        ).sum() / g['factor_expansion'].sum()
+        if g['factor_expansion'].sum() > 0 else 0
+    })
+    ).reset_index().sort_values('ingreso_prom', ascending=True)
 
     fig_ing = px.bar(ing_sec, x='ingreso_prom', y='sector_agrupado',
                      orientation='h', title='Ingreso Promedio Mensual por Sector (S/.)',
