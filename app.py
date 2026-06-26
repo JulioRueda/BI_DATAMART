@@ -53,10 +53,22 @@ def get_dm_connection():
     except Exception as e:
         print(f"Error de conexion: {e}")
         return None
+def get_dm_connection():
+    try:
+        conn = psycopg2.connect(os.getenv("DATABASE_URL"))
+        print("✓ Conexion a PostgreSQL exitosa")
+        return conn
+    except Exception as e:
+        print(f"Error de conexion: {e}")
+        return None
 engine = create_engine(
     f"postgresql+psycopg2://{os.getenv('PGUSER')}:{os.getenv('PGPASSWORD')}@"
     f"{os.getenv('PGHOST')}:{os.getenv('PGPORT')}/{os.getenv('PGDATABASE')}"
 )
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+engine = create_engine(DATABASE_URL)
 ###################################### NO COMMITEAR LO DE ARRIBA
 
 
