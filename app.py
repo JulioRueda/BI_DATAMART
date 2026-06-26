@@ -42,11 +42,11 @@ import os
 def get_dm_connection():
     try:
         conn = psycopg2.connect(
-            dbname="datamart",
-            user="postgres",
-            password="1234",
-            host="127.0.0.1",
-            port="5432"
+            dbname=f"{os.getenv('PGDATABASE')}",
+            user=f"{os.getenv('PGUSER')}",
+            password=f"{os.getenv('PGPASSWORD')}",
+            host=f"{os.getenv('PGHOST')}",
+            port=f"{os.getenv('PGPORT')}"
         )
         print("✓ Conexion a PostgreSQL exitosa")
         return conn
